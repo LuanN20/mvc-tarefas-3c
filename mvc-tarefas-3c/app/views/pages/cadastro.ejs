@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= tituloAba %></title>
+</head>
+
+<body>
+    <h1><%= tituloPagina %></h1>
+
+    <button onclick="window.location='/'">Voltar</button>
+
+    <% if (erros && erros.length) { %>
+        <ul>
+            <% erros.forEach((erro) => { %>
+                <li><%= erro.msg %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <form action="/cadastro" method="post">
+        <input type="hidden" name="id" id="id" value="<%= tarefa.id_tarefa %>">
+
+        <label for="nome">Nome:</label><br>
+        <textarea name="nome" id="nome"><%= tarefa.nome_tarefa || "" %></textarea>
+        <br><br>
+
+        <label for="prazo">Prazo:</label><br>
+        <input
+            type="date"
+            name="prazo"
+            id="prazo"
+            value="<%= tarefa.prazo_tarefa ? moment(tarefa.prazo_tarefa).format('YYYY-MM-DD') : '' %>">
+        <br><br>
+
+        <label for="situacao">Situacao:</label><br>
+        <select name="situacao" id="situacao">
+            <% situacoes.forEach((descricao, indice) => { %>
+                <option value="<%= indice %>" <%= Number(tarefa.situacao_tarefa) === indice ? "selected" : "" %>>
+                    <%= indice %> - <%= descricao %>
+                </option>
+            <% }) %>
+        </select>
+        <br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+</body>
+
+</html>

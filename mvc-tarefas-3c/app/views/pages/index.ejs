@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= tituloPagina %></title>
+</head>
+
+<body>
+    <h1><%= tituloPagina %></h1>
+
+    <% if (mostrandoEscondidas) { %>
+        <button onclick="window.location='/'">Voltar para a pagina inicial</button>
+    <% } else { %>
+        <button onclick="window.location='/cadastro'">Nova tarefa</button>
+        <button onclick="window.location='/tarefas/escondidas'">Ver tarefas invisiveis</button>
+    <% } %>
+
+    <br>
+    <br>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Codigo</th>
+                <th>Tarefa</th>
+                <th>Prazo</th>
+                <th>Situacao</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (linhasTabela && linhasTabela.length) { %>
+                <% linhasTabela.forEach((item) => { %>
+                    <tr>
+                        <td><%= item.id_tarefa %></td>
+                        <td><%= item.nome_tarefa %></td>
+                        <td><%= moment(item.prazo_tarefa).format("L") %></td>
+                        <td><%= situacoes[item.situacao_tarefa] || "Nao definida" %></td>
+                        <td>
+                            <% if (!mostrandoEscondidas) { %>
+                                <a href="/alterar?id=<%= item.id_tarefa %>">Editar</a>
+                                <form action="/tarefas/<%= item.id_tarefa %>/delete-logico" method="post" style="display:inline;">
+                                    <button type="submit">Delete logico</button>
+                                </form>
+                            <% } %>
+                            <form action="/tarefas/<%= item.id_tarefa %>/delete-fisico" method="post" style="display:inline;">
+                                <button type="submit">Delete fisico</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="5">Nao ha dados para exibir.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</body>
+
+</html>
